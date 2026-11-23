@@ -2,6 +2,8 @@
 
 A dependency-free, responsive portfolio workspace for software engineering and IT roles.
 
+**Live site:** [damilola-durodola.vercel.app](https://damilola-durodola.vercel.app)
+
 ## Local preview
 
 ```bash
@@ -31,9 +33,8 @@ support, and excluded content.
 
 ## Deployment
 
-The site is configured as a static Vercel project. No build command or package
-installation is required. Public repository creation and deployment are handled
-only after local review and approval.
+The site is deployed as the static Vercel project `portfolio`. No build command
+or package installation is required.
 
 ## Honesty and privacy
 

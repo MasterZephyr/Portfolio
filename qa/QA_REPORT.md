@@ -4,9 +4,10 @@ Date: 2026-11-22
 
 ## Verification result
 
-**PASS — local build complete and ready for Dami's review.**
+**PASS — local and production builds verified.**
 
-Public repository creation and Vercel deployment have not been performed.
+- Repository: `https://github.com/MasterZephyr/Portfolio`
+- Production: `https://damilola-durodola.vercel.app`
 
 ## Changed or reviewed
 
@@ -36,6 +37,8 @@ Public repository creation and Vercel deployment have not been performed.
 - Project deep links — activate the Projects view and requested project.
 - Skill filtering — passed for All, Software Engineering, and IT audiences.
 - Resume endpoints — returned HTTP 200 with `application/pdf`.
+- Production homepage and both résumé endpoints — returned HTTP 200 without authentication.
+- Production project hashes — activate the matching project view client-side.
 - Keyboard skip link — first focus target, visible on focus, and reaches main content.
 - Mobile touch targets — at least 44 pixels.
 - Horizontal overflow — none at tested widths.
@@ -67,9 +70,9 @@ Public repository creation and Vercel deployment have not been performed.
 - Course projects remain labelled as coursework.
 - Repository/live-demo controls are intentionally absent until Prompt C supplies verified links.
 
-## Next step
+## Publication status
 
-Dami reviews the local design and content. After explicit approval, create the
-public GitHub repository and deploy this exact verified build to Vercel. Then
-replace the temporary portfolio links in both résumé variants with the final
-Vercel URL and rebuild them.
+The portfolio shell is public. Both résumé variants use the permanent Vercel
+base URL and matching project anchors. Individual project repository/demo links
+remain intentionally absent until Prompt C verifies each candidate for public
+hosting.
