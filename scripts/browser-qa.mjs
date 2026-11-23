@@ -89,6 +89,26 @@ try {
     assert(await page.locator('[data-skill-audience]:visible').count() === 2, `${viewport.name}: All view should expose both skill panels`);
     await page.screenshot({ path: resolve(root, `qa/${viewport.name}-skills.png`), fullPage: true });
 
+    for (const audience of ["swe", "it"]) {
+      await page.locator(`${navSelector} [data-view-target="projects"]`).click();
+      await page.locator(`[data-filter="${audience}"]`).click();
+      await page.locator(`${navSelector} [data-view-target="skills"]`).click();
+      assert(await page.locator('[data-skill-audience]:visible').count() === 1, `${viewport.name}: ${audience.toUpperCase()} view should expose one skill panel`);
+
+      const filteredSkillWidths = await page.evaluate(() => {
+        const grid = document.querySelector(".skills-grid")?.getBoundingClientRect();
+        const panel = document.querySelector("[data-skill-audience]:not([hidden])")?.getBoundingClientRect();
+        return { grid: grid?.width ?? 0, panel: panel?.width ?? 0 };
+      });
+      assert(
+        filteredSkillWidths.panel >= filteredSkillWidths.grid - 2,
+        `${viewport.name}: ${audience.toUpperCase()} skill panel left an empty grid column`,
+      );
+    }
+
+    await page.locator(`${navSelector} [data-view-target="projects"]`).click();
+    await page.locator('[data-filter="all"]').click();
+
     await page.locator(`${navSelector} [data-view-target="contact"]`).click();
     assert(await page.locator('[data-view="contact"]:visible').count() === 1, `${viewport.name}: Contact view did not activate`);
     await page.waitForTimeout(50);
@@ -153,4 +173,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("Browser QA passed: compact view shell, project explorer, 7/6/4 filters, deep links, résumé endpoints, mobile bottom navigation, touch targets, and no runtime errors.");
+console.log("Browser QA passed: compact view shell, project explorer, 7/6/4 filters, full-width filtered skill panels, deep links, résumé endpoints, mobile bottom navigation, touch targets, and no runtime errors.");

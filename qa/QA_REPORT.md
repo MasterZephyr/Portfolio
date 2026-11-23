@@ -16,6 +16,8 @@ Date: 2026-11-22
 - Added desktop view navigation and a thumb-friendly mobile bottom navigation.
 - Replaced seven stacked project cards with one project selector and one active evidence panel.
 - Preserved All / Software Engineering / IT project and skill filtering.
+- Balanced the SWE and IT capability panels at four evidence-backed rows each.
+- Expanded a selected SWE-only or IT-only skills panel across the full grid.
 - Preserved all seven honestly labelled projects and stable anchor IDs.
 - Added hash routing so direct project links activate the correct view and project.
 - Added the two final one-page résumé PDFs as local download assets.
@@ -36,6 +38,7 @@ Date: 2026-11-22
 - Project explorer — only one project detail is visible at a time.
 - Project deep links — activate the Projects view and requested project.
 - Skill filtering — passed for All, Software Engineering, and IT audiences.
+- Filtered skill panels — use the full available grid width without an empty column.
 - Resume endpoints — returned HTTP 200 with `application/pdf`.
 - Production homepage and both résumé endpoints — returned HTTP 200 without authentication.
 - Production project hashes — activate the matching project view client-side.

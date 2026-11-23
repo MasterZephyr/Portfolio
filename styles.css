@@ -787,6 +787,23 @@ button {
   color: #c6d2df;
 }
 
+body[data-portfolio-view="swe"] .skill-panel[data-skill-audience="swe"],
+body[data-portfolio-view="it"] .skill-panel[data-skill-audience="it"] {
+  grid-column: 1 / -1;
+}
+
+body[data-portfolio-view="swe"] .skill-panel[data-skill-audience="swe"] dl,
+body[data-portfolio-view="it"] .skill-panel[data-skill-audience="it"] dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(28px, 5vw, 64px);
+}
+
+body[data-portfolio-view="swe"] .skill-panel[data-skill-audience="swe"] dl > div:nth-last-child(2),
+body[data-portfolio-view="it"] .skill-panel[data-skill-audience="it"] dl > div:nth-last-child(2) {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 .certification-card {
   display: flex;
   padding: 22px 28px;
@@ -1104,6 +1121,17 @@ button {
   .skills-grid,
   .contact-resumes {
     grid-template-columns: 1fr;
+  }
+
+  body[data-portfolio-view="swe"] .skill-panel[data-skill-audience="swe"] dl,
+  body[data-portfolio-view="it"] .skill-panel[data-skill-audience="it"] dl {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-portfolio-view="swe"] .skill-panel[data-skill-audience="swe"] dl > div:nth-last-child(2),
+  body[data-portfolio-view="it"] .skill-panel[data-skill-audience="it"] dl > div:nth-last-child(2) {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
   }
 
   .certification-card {
