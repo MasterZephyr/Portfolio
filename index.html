@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Damilola Durodola's software engineering and IT portfolio: personal projects, networking, operating systems, graphics, and security coursework."
+    />
+    <meta name="theme-color" content="#070c14" />
+    <title>Damilola Durodola | Software Engineering &amp; IT</title>
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body data-active-view="overview" data-portfolio-view="all">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="topbar" data-header>
+      <a class="brand" href="#overview" data-view-target="overview" aria-label="Damilola Durodola, overview">
+        <span class="brand-mark" aria-hidden="true">DD</span>
+        <span>
+          <strong>Damilola Durodola</strong>
+          <small>Software engineering · IT</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Portfolio views">
+        <a href="#overview" data-view-target="overview" aria-current="page">Overview</a>
+        <a href="#projects" data-view-target="projects">Projects</a>
+        <a href="#skills" data-view-target="skills">Skills</a>
+        <a href="#contact" data-view-target="contact">Contact</a>
+      </nav>
+
+      <a class="topbar-cta" href="#resumes" data-view-target="overview">Résumés</a>
+    </header>
+
+    <main class="workspace" id="main-content" tabindex="-1">
+      <section class="app-view overview-view" data-view="overview" data-active="true" aria-labelledby="overview-title">
+        <div class="view-heading overview-heading">
+          <div>
+            <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Winnipeg, Canada</p>
+            <h1 id="overview-title">Building reliable software.<br /><span>Understanding the systems beneath it.</span></h1>
+          </div>
+          <p class="overview-intro">
+            Computer Science student at the University of Manitoba building toward software engineering and IT roles through practical, verified work.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel about-panel">
+            <div class="panel-label"><span>01</span><span>About</span></div>
+            <h2>A practical builder with a systems mindset.</h2>
+            <p>
+              I’m a final-year Computer Science student at the University of Manitoba with a minor in Statistics. I learn by building, testing, and documenting how systems behave—not just how they look.
+            </p>
+            <p>
+              My work spans a personal AI assistant, networking and operating-systems coursework, computer graphics, and hands-on security labs.
+            </p>
+
+            <dl class="fact-strip">
+              <div><dt>Based in</dt><dd>Winnipeg</dd></div>
+              <div><dt>Education</dt><dd>B.Sc. Computer Science</dd></div>
+              <div><dt>Minor</dt><dd>Statistics</dd></div>
+            </dl>
+          </article>
+
+          <aside class="panel focus-panel" aria-label="Current focus">
+            <div class="panel-label"><span>Current focus</span><span class="live-label">Building</span></div>
+            <ol class="focus-list">
+              <li><span>01</span><div><strong>Software Engineering</strong><p>Java, Python, systems, networking, and product iteration.</p></div></li>
+              <li><span>02</span><div><strong>IT &amp; Security</strong><p>Linux, packet analysis, virtual machines, and technical support.</p></div></li>
+              <li><span>03</span><div><strong>CompTIA Security+</strong><p>Certification in progress.</p></div></li>
+            </ol>
+          </aside>
+        </div>
+
+        <section class="resume-bar" id="resumes" aria-labelledby="resume-title">
+          <div class="resume-heading">
+            <p class="section-kicker">Role-specific résumés</p>
+            <h2 id="resume-title">Choose the version aligned with the role.</h2>
+            <p>Each version prioritizes the experience most relevant to that job family.</p>
+          </div>
+          <div class="resume-actions">
+            <a class="button resume-choice resume-choice-swe" href="./assets/resumes/Damilola-Durodola-Software-Engineering-Resume.pdf" download>
+              <span><strong>Software Engineering résumé</strong><small>Development, backend, mobile, systems, and software-focused roles.</small></span>
+              <span class="download-label" aria-hidden="true">Download ↓</span>
+            </a>
+            <a class="button resume-choice resume-choice-it" href="./assets/resumes/Damilola-Durodola-IT-Resume.pdf" download>
+              <span><strong>IT &amp; Security résumé</strong><small>Technical support, infrastructure, networking, and security-focused roles.</small></span>
+              <span class="download-label" aria-hidden="true">Download ↓</span>
+            </a>
+          </div>
+        </section>
+      </section>
+
+      <section class="app-view projects-view" data-view="projects" aria-labelledby="projects-title">
+        <div class="screen-header">
+          <div>
+            <p class="section-kicker">02 / Selected work</p>
+            <h2 id="projects-title">Projects backed by working evidence.</h2>
+            <p>Personal builds, verified coursework, and concepts—labelled honestly.</p>
+          </div>
+
+          <div class="view-control" aria-label="Filter portfolio view">
+            <span id="view-label">Viewing as</span>
+            <div class="segmented-control" role="group" aria-labelledby="view-label">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="swe" aria-pressed="false">Software Engineering</button>
+              <button type="button" data-filter="it" aria-pressed="false">IT</button>
+            </div>
+            <p class="filter-status" aria-live="polite"><span data-project-count>7</span> projects available</p>
+          </div>
+        </div>
+
+        <div class="project-explorer">
+          <nav class="project-rail" aria-label="Select a project" data-project-rail>
+            <button type="button" data-project-target="vesper" data-audience="swe it" aria-pressed="true"><span>01</span><strong>Vesper</strong><small>Personal build</small></button>
+            <button type="button" data-project-target="go-back-n-over-udp" data-audience="swe it" aria-pressed="false"><span>02</span><strong>Go-Back-N over UDP</strong><small>Course project</small></button>
+            <button type="button" data-project-target="operating-systems-utilities-and-simulators" data-audience="swe it" aria-pressed="false"><span>03</span><strong>OS Utilities &amp; Simulators</strong><small>Course project</small></button>
+            <button type="button" data-project-target="hierarchical-3d-robot-renderer" data-audience="swe" aria-pressed="false"><span>04</span><strong>3D Robot Renderer</strong><small>Course project</small></button>
+            <button type="button" data-project-target="questmap-pro" data-audience="swe" aria-pressed="false"><span>05</span><strong>QuestMap Pro</strong><small>In development</small></button>
+            <button type="button" data-project-target="no-proximity" data-audience="swe" aria-pressed="false"><span>06</span><strong>No Proximity</strong><small>Concept</small></button>
+            <button type="button" data-project-target="network-security-lab-portfolio" data-audience="it" aria-pressed="false"><span>07</span><strong>Network Security Labs</strong><small>Coursework</small></button>
+          </nav>
+
+          <div class="project-stage" aria-live="polite">
+            <article class="project-detail is-active" data-project="vesper" data-audience="swe it" id="vesper">
+              <div class="project-detail-top"><span class="project-number">01 / Personal build</span><span class="status status-live">In use</span></div>
+              <h3>Vesper — Personal AI Assistant</h3>
+              <p>Designed and built a personal AI assistant in daily use for calendar management, reminders, study-note generation, and coding support.</p>
+              <ul class="tag-list" aria-label="Technologies"><li>OpenClaw</li><li>LLM workflows</li><li>Automation</li></ul>
+            </article>
+            <article class="project-detail" data-project="go-back-n-over-udp" data-audience="swe it" id="go-back-n-over-udp">
+              <div class="project-detail-top"><span class="project-number">02 / COMP 4300 Computer Networks</span><span class="status">Course project</span></div>
+              <h3>Go-Back-N over UDP</h3>
+              <p>Implemented the Go-Back-N reliable data transfer protocol over UDP in C++ with ns-3; the implementation passed nine packet-loss validation scenarios using PCAP/CSV validation.</p>
+              <ul class="tag-list" aria-label="Technologies"><li>C++</li><li>ns-3</li><li>UDP</li><li>Networking</li></ul>
+            </article>
+            <article class="project-detail" data-project="operating-systems-utilities-and-simulators" data-audience="swe it" id="operating-systems-utilities-and-simulators">
+              <div class="project-detail-top"><span class="project-number">03 / COMP 3430 Operating Systems</span><span class="status">Course project</span></div>
+              <h3>Operating Systems Utilities and Simulators</h3>
+              <p>C11/Linux assignment suite covering ELF parsing, an MLFQ scheduling simulator, processes, signals, pthreads and synchronization, and FAT32 filesystem inspection; all three assignments build and execute representative workflows.</p>
+              <ul class="tag-list" aria-label="Technologies"><li>C</li><li>Linux</li><li>POSIX</li></ul>
+            </article>
+            <article class="project-detail" data-project="hierarchical-3d-robot-renderer" data-audience="swe" id="hierarchical-3d-robot-renderer">
+              <div class="project-detail-top"><span class="project-number">04 / COMP 3490 Computer Graphics</span><span class="status">Course project</span></div>
+              <h3>Hierarchical 3D Robot Renderer</h3>
+              <p>Implemented camera and projection mathematics, hierarchical joint transformations, BSP-based painter ordering, angle-axis rotations, and backface culling in Python/OpenGL within an instructor-provided framework; verified running locally.</p>
+              <ul class="tag-list" aria-label="Technologies"><li>Python</li><li>OpenGL</li><li>NumPy</li></ul>
+            </article>
+            <article class="project-detail" data-project="questmap-pro" data-audience="swe" id="questmap-pro">
+              <div class="project-detail-top"><span class="project-number">05 / Product build</span><span class="status status-progress">In development</span></div>
+              <h3>QuestMap Pro</h3>
+              <p>Designed and built iterations of a quest-based productivity app. Adoption remains the open challenge; this is presented as a design and build project, not a traction claim.</p>
+              <ul class="tag-list" aria-label="Focus areas"><li>Product design</li><li>Iteration</li></ul>
+            </article>
+            <article class="project-detail" data-project="no-proximity" data-audience="swe" id="no-proximity">
+              <div class="project-detail-top"><span class="project-number">06 / Product concept</span><span class="status status-concept">Concept</span></div>
+              <h3>No Proximity</h3>
+              <p>App concept for keeping meaningful contact across distance through capped scheduled catch-up calls, time-zone intelligence, and structured check-ins. Currently at brief and PRD/TRD stage, not yet built.</p>
+              <ul class="tag-list" aria-label="Focus areas"><li>Concept</li><li>PRD/TRD</li></ul>
+            </article>
+            <article class="project-detail" data-project="network-security-lab-portfolio" data-audience="it" id="network-security-lab-portfolio">
+              <div class="project-detail-top"><span class="project-number">07 / COMP 4580 Computer Security</span><span class="status">Coursework</span></div>
+              <h3>Network Security Lab Portfolio</h3>
+              <p>Hands-on network security labs in a virtual-machine environment covering packet sniffing and spoofing, BPF filtering, Wireshark traffic analysis, Scapy packet crafting, and DNS spoofing/cache-poisoning exercises, documented with packet captures and step-by-step analysis.</p>
+              <ul class="tag-list" aria-label="Technologies"><li>Wireshark</li><li>Scapy</li><li>BPF</li><li>DNS</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="app-view skills-view" data-view="skills" aria-labelledby="skills-title">
+        <div class="screen-header compact-header">
+          <div><p class="section-kicker">03 / Capabilities</p><h2 id="skills-title">Skills organized around the work.</h2><p>Technical breadth, grouped by the roles it supports.</p></div>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-panel" data-skill-audience="swe">
+            <div class="panel-label"><span>01</span><span>Software Engineering</span></div>
+            <dl>
+              <div><dt>Languages</dt><dd>Java, Python, C, C++, JavaScript, SQL, R, HTML/CSS</dd></div>
+              <div><dt>Tools &amp; platforms</dt><dd>Git/GitHub, Linux/POSIX, ns-3, OpenGL, Android (Java/XML)</dd></div>
+            </dl>
+          </article>
+          <article class="skill-panel" data-skill-audience="it">
+            <div class="panel-label"><span>02</span><span>IT &amp; Security</span></div>
+            <dl>
+              <div><dt>Networking</dt><dd>TCP/IP, UDP, Wireshark, PCAP analysis, BPF filtering, DNS</dd></div>
+              <div><dt>Security</dt><dd>Scapy, packet sniffing/spoofing, DNS spoofing and cache poisoning</dd></div>
+              <div><dt>Systems</dt><dd>Linux/POSIX, Windows, WSL, virtual machines</dd></div>
+              <div><dt>Support</dt><dd>Front-line customer support, Microsoft Office</dd></div>
+            </dl>
+          </article>
+          <article class="certification-card">
+            <div><span class="section-kicker">Certification</span><h3>CompTIA Security+</h3><p>Certification in progress.</p></div>
+            <span class="status status-progress">In progress</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="app-view contact-view" data-view="contact" aria-labelledby="contact-title">
+        <div class="contact-panel">
+          <div><p class="section-kicker">04 / Contact</p><h2 id="contact-title">Let’s build something dependable.</h2></div>
+          <div class="contact-copy">
+            <p>I’m building toward software engineering and IT opportunities where I can keep learning while contributing practical, well-tested work.</p>
+            <a class="contact-email" href="mailto:ddurodola9@gmail.com">ddurodola9@gmail.com <span aria-hidden="true">↗</span></a>
+            <div class="contact-links">
+              <a href="https://github.com/MasterZephyr" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://www.linkedin.com/in/damilola-durodola-862236276/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-resumes" aria-label="Download résumés">
+          <a href="./assets/resumes/Damilola-Durodola-Software-Engineering-Resume.pdf" download><span>Software Engineering résumé</span><strong>Download ↓</strong></a>
+          <a href="./assets/resumes/Damilola-Durodola-IT-Resume.pdf" download><span>IT-focused résumé</span><strong>Download ↓</strong></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><p>© <span data-year></span> Damilola Durodola</p><span>Built with working evidence.</span></footer>
+
+    <nav class="bottom-nav" aria-label="Mobile portfolio views">
+      <a href="#overview" data-view-target="overview" aria-current="page"><span>01</span>Overview</a>
+      <a href="#projects" data-view-target="projects"><span>02</span>Projects</a>
+      <a href="#skills" data-view-target="skills"><span>03</span>Skills</a>
+      <a href="#contact" data-view-target="contact"><span>04</span>Contact</a>
+    </nav>
+  </body>
+</html>

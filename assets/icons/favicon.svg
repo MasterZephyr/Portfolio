@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Damilola Durodola monogram</title>
+  <rect width="64" height="64" rx="16" fill="#09111f"/>
+  <path d="M14 17h15c12 0 20 6 20 15s-8 15-20 15H14V17Zm12 8v14h4c7 0 10-2 10-7s-3-7-10-7h-4Z" fill="#63e6be"/>
+  <path d="M14 17h8v30h-8z" fill="#edf5ff" opacity=".9"/>
+</svg>

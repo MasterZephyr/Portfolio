@@ -1,0 +1,11 @@
+{
+  "name": "damilola-durodola-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Damilola Durodola's software engineering and IT portfolio",
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "check": "node --check script.js && node scripts/check.mjs",
+    "qa:browser": "node scripts/browser-qa.mjs"
+  }
+}

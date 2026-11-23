@@ -1,0 +1,101 @@
+{
+  "checkedAt": "2026-11-23T04:38:31.347Z",
+  "results": [
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "projects": {
+        "all": 7,
+        "swe": 6,
+        "it": 4
+      },
+      "layout": {
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "activeViewHeight": 1085.265625,
+        "resumeButtons": [
+          {
+            "width": 354.15625,
+            "height": 100
+          },
+          {
+            "width": 354.15625,
+            "height": 100
+          }
+        ],
+        "visibleNavTargets": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 820,
+        "height": 1180
+      },
+      "projects": {
+        "all": 7,
+        "swe": 6,
+        "it": 4
+      },
+      "layout": {
+        "viewportWidth": 820,
+        "documentWidth": 820,
+        "activeViewHeight": 965.078125,
+        "resumeButtons": [
+          {
+            "width": 224.15625,
+            "height": 138.921875
+          },
+          {
+            "width": 224.15625,
+            "height": 138.921875
+          }
+        ],
+        "visibleNavTargets": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "projects": {
+        "all": 7,
+        "swe": 6,
+        "it": 4
+      },
+      "layout": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "activeViewHeight": 1612.25,
+        "resumeButtons": [
+          {
+            "width": 332,
+            "height": 84.140625
+          },
+          {
+            "width": 332,
+            "height": 84.140625
+          }
+        ],
+        "visibleNavTargets": [
+          55,
+          55,
+          55,
+          55
+        ]
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ],
+  "failures": []
+}
