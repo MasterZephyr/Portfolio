@@ -1,12 +1,13 @@
 import { createRequire } from "node:module";
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("/home/dami/.npm-global/lib/node_modules/openclaw/node_modules/playwright-core");
 
-const baseUrl = "http://127.0.0.1:4173";
+const baseUrl = process.env.PORTFOLIO_BASE_URL ?? "http://127.0.0.1:4173";
 const root = resolve(import.meta.dirname, "..");
+const qaDir = process.env.PORTFOLIO_QA_DIR ? resolve(process.env.PORTFOLIO_QA_DIR) : resolve(root, "qa");
 const executablePath = "/home/dami/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome";
 const failures = [];
 const results = [];
@@ -16,6 +17,7 @@ const assert = (condition, message) => {
 };
 
 const browser = await chromium.launch({ executablePath, headless: true });
+await mkdir(qaDir, { recursive: true });
 
 try {
   for (const viewport of [
@@ -43,7 +45,7 @@ try {
     assert(await page.locator('[data-view="overview"]:visible').count() === 1, `${viewport.name}: overview is not the initial view`);
     assert(await page.locator('.app-view:visible').count() === 1, `${viewport.name}: more than one app view is visible initially`);
 
-    await page.screenshot({ path: resolve(root, `qa/${viewport.name}-overview.png`), fullPage: true });
+    await page.screenshot({ path: resolve(qaDir, `${viewport.name}-overview.png`), fullPage: true });
 
     await page.keyboard.press("Tab");
     assert(await page.locator(".skip-link").evaluate((element) => element === document.activeElement), `${viewport.name}: skip link is not the first keyboard target`);
@@ -107,13 +109,13 @@ try {
     assert(page.url().endsWith("#network-security-lab-portfolio"), `${viewport.name}: selected project did not update the deep link`);
     assert(await page.locator('[data-project="network-security-lab-portfolio"]:visible').count() === 1, `${viewport.name}: selected project detail did not activate`);
     await page.evaluate(() => document.activeElement?.blur());
-    await page.screenshot({ path: resolve(root, `qa/${viewport.name}-projects.png`), fullPage: true });
+    await page.screenshot({ path: resolve(qaDir, `${viewport.name}-projects.png`), fullPage: true });
 
     await page.locator('[data-filter="all"]').click();
     await page.locator(`${navSelector} [data-view-target="skills"]`).click();
     assert(await page.locator('[data-view="skills"]:visible').count() === 1, `${viewport.name}: Skills view did not activate`);
     assert(await page.locator('[data-skill-audience]:visible').count() === 2, `${viewport.name}: All view should expose both skill panels`);
-    await page.screenshot({ path: resolve(root, `qa/${viewport.name}-skills.png`), fullPage: true });
+    await page.screenshot({ path: resolve(qaDir, `${viewport.name}-skills.png`), fullPage: true });
 
     for (const audience of ["swe", "it"]) {
       await page.locator(`${navSelector} [data-view-target="projects"]`).click();
@@ -138,7 +140,7 @@ try {
     await page.locator(`${navSelector} [data-view-target="contact"]`).click();
     assert(await page.locator('[data-view="contact"]:visible').count() === 1, `${viewport.name}: Contact view did not activate`);
     await page.waitForTimeout(50);
-    await page.screenshot({ path: resolve(root, `qa/${viewport.name}-contact.png`), fullPage: true });
+    await page.screenshot({ path: resolve(qaDir, `${viewport.name}-contact.png`), fullPage: true });
 
     await page.goto(`${baseUrl}/#hierarchical-3d-robot-renderer`, { waitUntil: "networkidle" });
     assert(await page.locator('[data-view="projects"]:visible').count() === 1, `${viewport.name}: project deep link did not open Projects view`);
@@ -190,8 +192,8 @@ try {
 }
 
 await writeFile(
-  resolve(root, "qa/browser-qa.json"),
-  `${JSON.stringify({ checkedAt: new Date().toISOString(), results, failures }, null, 2)}\n`,
+  resolve(qaDir, "browser-qa.json"),
+  `${JSON.stringify({ checkedAt: new Date().toISOString(), baseUrl, results, failures }, null, 2)}\n`,
 );
 
 if (failures.length > 0) {

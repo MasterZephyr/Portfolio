@@ -81,5 +81,7 @@ Date: 2026-11-23
 
 The portfolio shell is public. Both résumé variants use the permanent Vercel
 base URL and matching project anchors. Prompt C supplied six verified public
-repositories and one verified live project demo; the production revision is
-pending final push and deployment.
+repositories and one verified live project demo. The updated portfolio was
+deployed to `https://damilola-durodola.vercel.app`; live browser QA and direct
+HTTP checks passed for the homepage, project anchors, repository links, demo,
+and both résumé downloads.
