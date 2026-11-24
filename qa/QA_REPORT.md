@@ -1,6 +1,6 @@
-# Prompt B Local Portfolio — QA Report
+# Portfolio Publication — QA Report
 
-Date: 2026-11-22
+Date: 2026-11-23
 
 ## Verification result
 
@@ -22,6 +22,8 @@ Date: 2026-11-22
 - Added hash routing so direct project links activate the correct view and project.
 - Added the two final one-page résumé PDFs as local download assets.
 - Added static Vercel configuration and dependency-free validation scripts.
+- Added six verified public repository links and the verified QuestMap Pro live demo.
+- Kept No Proximity visible as an unhosted concept and removed the unsupported PRD/TRD-stage claim.
 
 ## Checks run
 
@@ -37,6 +39,8 @@ Date: 2026-11-22
 - View switching — only one workspace view is visible at a time.
 - Project explorer — only one project detail is visible at a time.
 - Project deep links — activate the Projects view and requested project.
+- Project evidence links — six repository URLs and the QuestMap Pro demo match the hosting manifest.
+- Project evidence controls — actionability checks passed at desktop, tablet, and mobile widths.
 - Skill filtering — passed for All, Software Engineering, and IT audiences.
 - Filtered skill panels — use the full available grid width without an empty column.
 - Resume endpoints — returned HTTP 200 with `application/pdf`.
@@ -69,13 +73,13 @@ Date: 2026-11-22
 - The site uses Damilola Durodola's own name and visual identity throughout.
 - Private identifiers are excluded from the public-facing content.
 - Security+ remains “in progress.”
-- QuestMap Pro and No Proximity are clearly identified as in-development/concept work.
+- QuestMap Pro is identified as an in-development build with verified source and demo links.
+- No Proximity is clearly identified as an unhosted concept; no repository or supporting artifact is claimed.
 - Course projects remain labelled as coursework.
-- Repository/live-demo controls are intentionally absent until Prompt C supplies verified links.
 
 ## Publication status
 
 The portfolio shell is public. Both résumé variants use the permanent Vercel
-base URL and matching project anchors. Individual project repository/demo links
-remain intentionally absent until Prompt C verifies each candidate for public
-hosting.
+base URL and matching project anchors. Prompt C supplied six verified public
+repositories and one verified live project demo; the production revision is
+pending final push and deployment.

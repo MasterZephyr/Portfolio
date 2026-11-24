@@ -50,6 +50,7 @@ try {
     assert(await page.locator(".skip-link").isVisible(), `${viewport.name}: focused skip link is not visible`);
     await page.keyboard.press("Enter");
     assert(page.url().endsWith("#main-content"), `${viewport.name}: skip link did not reach main content`);
+    await page.locator(".skip-link").evaluate((element) => { element.style.display = "none"; });
 
     const desktopNavVisible = await page.locator(".desktop-nav").isVisible();
     const bottomNavVisible = await page.locator(".bottom-nav").isVisible();
@@ -70,6 +71,30 @@ try {
     assert(initialProjects === 7, `${viewport.name}: All filter should show 7 project selectors, found ${initialProjects}`);
     assert(visibleDetails === 1, `${viewport.name}: project explorer should show one detail, found ${visibleDetails}`);
 
+    const expectedProjectLinks = {
+      vesper: ["https://github.com/MasterZephyr/vesper-ai-operations"],
+      "go-back-n-over-udp": ["https://github.com/MasterZephyr/go-back-n-over-udp"],
+      "operating-systems-utilities-and-simulators": ["https://github.com/MasterZephyr/operating-systems-utilities"],
+      "hierarchical-3d-robot-renderer": ["https://github.com/MasterZephyr/hierarchical-3d-robot-renderer"],
+      "questmap-pro": ["https://github.com/MasterZephyr/questmap-pro", "https://questmap-pro.vercel.app/"],
+      "network-security-lab-portfolio": ["https://github.com/MasterZephyr/network-security-lab-portfolio"],
+    };
+
+    for (const [project, urls] of Object.entries(expectedProjectLinks)) {
+      await page.locator(`[data-project-target="${project}"]`).click();
+      const projectLinks = page.locator(`[data-project="${project}"] .project-links a`);
+      const links = await projectLinks.evaluateAll((elements) =>
+        elements.map((element) => element.href),
+      );
+      assert(JSON.stringify(links) === JSON.stringify(urls), `${viewport.name}: project links do not match for ${project}`);
+      for (let index = 0; index < (await projectLinks.count()); index += 1) {
+        await projectLinks.nth(index).click({ trial: true });
+      }
+    }
+
+    await page.locator('[data-project-target="no-proximity"]').click();
+    assert(await page.locator('[data-project="no-proximity"] .project-links').count() === 0, `${viewport.name}: No Proximity should not expose a hosted link`);
+
     await page.locator('[data-filter="swe"]').click();
     const sweProjects = await page.locator("[data-project-target]:visible").count();
     assert(sweProjects === 6, `${viewport.name}: SWE filter should show 6 projects, found ${sweProjects}`);
@@ -81,6 +106,7 @@ try {
     await page.locator('[data-project-target="network-security-lab-portfolio"]').click();
     assert(page.url().endsWith("#network-security-lab-portfolio"), `${viewport.name}: selected project did not update the deep link`);
     assert(await page.locator('[data-project="network-security-lab-portfolio"]:visible').count() === 1, `${viewport.name}: selected project detail did not activate`);
+    await page.evaluate(() => document.activeElement?.blur());
     await page.screenshot({ path: resolve(root, `qa/${viewport.name}-projects.png`), fullPage: true });
 
     await page.locator('[data-filter="all"]').click();
@@ -173,4 +199,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("Browser QA passed: compact view shell, project explorer, 7/6/4 filters, full-width filtered skill panels, deep links, résumé endpoints, mobile bottom navigation, touch targets, and no runtime errors.");
+console.log("Browser QA passed: compact view shell, verified project links, project explorer, 7/6/4 filters, full-width filtered skill panels, deep links, résumé endpoints, mobile bottom navigation, touch targets, and no runtime errors.");

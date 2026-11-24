@@ -47,6 +47,23 @@ assert(css.includes("prefers-reduced-motion"), "Missing reduced-motion support")
 assert(script.includes('setPortfolioView("all")'), "Missing default All view");
 assert(script.includes("routeHash()"), "Missing deep-link routing");
 
+const expectedProjectLinks = [
+  "https://github.com/MasterZephyr/vesper-ai-operations",
+  "https://github.com/MasterZephyr/questmap-pro",
+  "https://questmap-pro.vercel.app",
+  "https://github.com/MasterZephyr/go-back-n-over-udp",
+  "https://github.com/MasterZephyr/operating-systems-utilities",
+  "https://github.com/MasterZephyr/hierarchical-3d-robot-renderer",
+  "https://github.com/MasterZephyr/network-security-lab-portfolio",
+];
+
+for (const url of expectedProjectLinks) {
+  assert(html.includes(`href="${url}"`), `Missing verified project link: ${url}`);
+}
+
+assert(!html.includes("Currently at brief and PRD/TRD stage"), "Unsupported No Proximity stage claim remains");
+assert(html.includes("No supporting PRD, prototype, or source was recovered"), "Missing honest No Proximity hosting status");
+
 for (const excluded of ["StockMate", "Muse", "invented users", "student ID"]) {
   assert(!html.toLowerCase().includes(excluded.toLowerCase()), `Excluded wording found: ${excluded}`);
 }
@@ -69,4 +86,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("Portfolio checks passed: 7 projects, 3 filters, 2 valid résumé downloads, accessibility guards, and content exclusions.");
+console.log("Portfolio checks passed: 7 projects, 7 verified public links, 3 filters, 2 valid résumé downloads, accessibility guards, and content exclusions.");
