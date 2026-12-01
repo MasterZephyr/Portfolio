@@ -75,9 +75,12 @@ try {
 
     const expectedProjectLinks = {
       vesper: ["https://github.com/MasterZephyr/vesper-ai-operations"],
-      "go-back-n-over-udp": ["https://github.com/MasterZephyr/go-back-n-over-udp"],
+      "go-back-n-over-udp": [
+        "https://github.com/MasterZephyr/go-back-n-over-udp",
+        "mailto:ddurodola9@gmail.com?subject=Go-Back-N%20Reviewer%20Access",
+      ],
       "operating-systems-utilities-and-simulators": ["https://github.com/MasterZephyr/operating-systems-utilities"],
-      "hierarchical-3d-robot-renderer": ["https://github.com/MasterZephyr/hierarchical-3d-robot-renderer"],
+      "stockmate-inventory-tracker": [],
       "questmap-pro": ["https://github.com/MasterZephyr/questmap-pro", "https://questmap-pro.vercel.app/"],
       "network-security-lab-portfolio": ["https://github.com/MasterZephyr/network-security-lab-portfolio"],
     };
@@ -94,12 +97,28 @@ try {
       }
     }
 
+    await page.locator('[data-project-target="go-back-n-over-udp"]').click();
+    const reviewerPath = page.locator('[data-project="go-back-n-over-udp"] .reviewer-path');
+    assert(!(await reviewerPath.evaluate((element) => element.open)), `${viewport.name}: reviewer path should start collapsed`);
+    await reviewerPath.locator("summary").click();
+    assert(await reviewerPath.evaluate((element) => element.open), `${viewport.name}: reviewer path did not expand`);
+    assert(await reviewerPath.locator("li").count() === 3, `${viewport.name}: reviewer path should contain three run steps`);
+
+    await page.locator('[data-project-target="stockmate-inventory-tracker"]').click();
+    const stockMateContribution = page.locator('[data-project="stockmate-inventory-tracker"] .reviewer-path');
+    assert(!(await stockMateContribution.evaluate((element) => element.open)), `${viewport.name}: StockMate contribution details should start collapsed`);
+    await stockMateContribution.locator("summary").click();
+    assert(await stockMateContribution.evaluate((element) => element.open), `${viewport.name}: StockMate contribution details did not expand`);
+    assert(await stockMateContribution.locator("li").count() === 3, `${viewport.name}: StockMate contribution details should contain three items`);
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.screenshot({ path: resolve(qaDir, `${viewport.name}-stockmate.png`), fullPage: true });
+
     await page.locator('[data-project-target="no-proximity"]').click();
     assert(await page.locator('[data-project="no-proximity"] .project-links').count() === 0, `${viewport.name}: No Proximity should not expose a hosted link`);
 
     await page.locator('[data-filter="swe"]').click();
     const sweProjects = await page.locator("[data-project-target]:visible").count();
-    assert(sweProjects === 6, `${viewport.name}: SWE filter should show 6 projects, found ${sweProjects}`);
+    assert(sweProjects === 5, `${viewport.name}: SWE filter should show 5 projects, found ${sweProjects}`);
 
     await page.locator('[data-filter="it"]').click();
     const itProjects = await page.locator("[data-project-target]:visible").count();
@@ -142,9 +161,9 @@ try {
     await page.waitForTimeout(50);
     await page.screenshot({ path: resolve(qaDir, `${viewport.name}-contact.png`), fullPage: true });
 
-    await page.goto(`${baseUrl}/#hierarchical-3d-robot-renderer`, { waitUntil: "networkidle" });
+    await page.goto(`${baseUrl}/#stockmate-inventory-tracker`, { waitUntil: "networkidle" });
     assert(await page.locator('[data-view="projects"]:visible').count() === 1, `${viewport.name}: project deep link did not open Projects view`);
-    assert(await page.locator('[data-project="hierarchical-3d-robot-renderer"]:visible').count() === 1, `${viewport.name}: project deep link did not select the renderer`);
+    assert(await page.locator('[data-project="stockmate-inventory-tracker"]:visible').count() === 1, `${viewport.name}: project deep link did not select StockMate`);
 
     await page.goto(`${baseUrl}/#overview`, { waitUntil: "networkidle" });
 
@@ -201,4 +220,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("Browser QA passed: compact view shell, verified project links, project explorer, 7/6/4 filters, full-width filtered skill panels, deep links, résumé endpoints, mobile bottom navigation, touch targets, and no runtime errors.");
+console.log("Browser QA passed: compact view shell, StockMate contribution details, verified project links, project explorer, 7/5/4 filters, full-width filtered skill panels, deep links, résumé endpoints, mobile bottom navigation, touch targets, and no runtime errors.");

@@ -1,5 +1,6 @@
 {
-  "checkedAt": "2026-11-24T00:40:38.865Z",
+  "checkedAt": "2026-12-01T13:42:53.574Z",
+  "baseUrl": "http://127.0.0.1:4173",
   "results": [
     {
       "viewport": {
@@ -9,7 +10,7 @@
       },
       "projects": {
         "all": 7,
-        "swe": 6,
+        "swe": 5,
         "it": 4
       },
       "layout": {
@@ -39,7 +40,7 @@
       },
       "projects": {
         "all": 7,
-        "swe": 6,
+        "swe": 5,
         "it": 4
       },
       "layout": {
@@ -69,7 +70,7 @@
       },
       "projects": {
         "all": 7,
-        "swe": 6,
+        "swe": 5,
         "it": 4
       },
       "layout": {

@@ -1,10 +1,11 @@
 # Portfolio Publication — QA Report
 
-Date: 2026-11-23
+Date: 2026-11-28
 
 ## Verification result
 
-**PASS — local and production builds verified.**
+**PASS locally — the StockMate revision is verified; production remains on the
+previous deployed revision pending separate approval.**
 
 - Repository: `https://github.com/MasterZephyr/Portfolio`
 - Production: `https://damilola-durodola.vercel.app`
@@ -18,11 +19,13 @@ Date: 2026-11-23
 - Preserved All / Software Engineering / IT project and skill filtering.
 - Balanced the SWE and IT capability panels at four evidence-backed rows each.
 - Expanded a selected SWE-only or IT-only skills panel across the full grid.
-- Preserved all seven honestly labelled projects and stable anchor IDs.
+- Kept seven honestly labelled projects while replacing the featured COMP 3490
+  renderer with StockMate and its stable `#stockmate-inventory-tracker` anchor.
 - Added hash routing so direct project links activate the correct view and project.
 - Added the two final one-page résumé PDFs as local download assets.
 - Added static Vercel configuration and dependency-free validation scripts.
-- Added six verified public repository links and the verified QuestMap Pro live demo.
+- Preserved five verified public repository links and the verified QuestMap Pro
+  live demo. StockMate has no public source link because it is team/course-owned.
 - Kept No Proximity visible as an unhosted concept and removed the unsupported PRD/TRD-stage claim.
 
 ## Checks run
@@ -35,11 +38,13 @@ Date: 2026-11-23
   - desktop: 1440 × 1000;
   - tablet: 820 × 1180;
   - mobile: 390 × 844.
-- Project filters — passed with 7 All, 6 Software Engineering, and 4 IT projects.
+- Project filters — passed with 7 All, 5 Software Engineering, and 4 IT projects.
 - View switching — only one workspace view is visible at a time.
 - Project explorer — only one project detail is visible at a time.
 - Project deep links — activate the Projects view and requested project.
-- Project evidence links — six repository URLs and the QuestMap Pro demo match the hosting manifest.
+- Project evidence links — five repository URLs and the QuestMap Pro demo match the hosting manifest.
+- StockMate contribution disclosure — starts collapsed, expands by pointer and
+  keyboard, and contains three implementation-specific contribution points.
 - Project evidence controls — actionability checks passed at desktop, tablet, and mobile widths.
 - Skill filtering — passed for All, Software Engineering, and IT audiences.
 - Filtered skill panels — use the full available grid width without an empty column.
@@ -56,6 +61,7 @@ Date: 2026-11-23
 - `desktop-{overview,projects,skills,contact}.png`
 - `tablet-{overview,projects,skills,contact}.png`
 - `mobile-{overview,projects,skills,contact}.png`
+- `{desktop,tablet,mobile}-stockmate.png`
 - `browser-qa.json`
 
 ## Scroll reduction
@@ -76,12 +82,29 @@ Date: 2026-11-23
 - QuestMap Pro is identified as an in-development build with verified source and demo links.
 - No Proximity is clearly identified as an unhosted concept; no repository or supporting artifact is claimed.
 - Course projects remain labelled as coursework.
+- StockMate is explicitly labelled as team coursework with Dami's scope limited
+  to category viewing, editing, safe deletion, SQLite relationship handling,
+  and focused verification.
 
 ## Publication status
 
-The portfolio shell is public. Both résumé variants use the permanent Vercel
-base URL and matching project anchors. Prompt C supplied six verified public
-repositories and one verified live project demo. The updated portfolio was
-deployed to `https://damilola-durodola.vercel.app`; live browser QA and direct
-HTTP checks passed for the homepage, project anchors, repository links, demo,
-and both résumé downloads.
+The previously verified portfolio shell remains public at
+`https://damilola-durodola.vercel.app`. This StockMate revision and its updated
+Software Engineering résumé are local only. Public deployment, production
+anchor verification, commit, and push require separate approval.
+
+## Go-Back-N reviewer-package enhancement — 2026-11-24
+
+**Verification result:** PASS locally; production publication pending approval.
+
+- Reframed the public GitHub action as **View case study** so the evidence-only
+  repository is not misrepresented as the complete coursework source.
+- Added a **Request source access** action for controlled private review.
+- Added a compact verified-runnable state with nine transfer scenarios, PCAP
+  verification, and fresh-clone evidence.
+- Added an initially collapsed three-step reviewer path using semantic
+  `details`/`summary` controls.
+- `npm run check` and the Playwright desktop/tablet/mobile suite passed.
+- The reviewer disclosure expanded by keyboard and pointer at every tested width.
+- No horizontal overflow, runtime errors, or mobile proof-label truncation remained.
+- Captured `desktop-go-back-n.png` and `mobile-go-back-n.png` as focused evidence.

@@ -125,9 +125,9 @@
         <div class="project-explorer">
           <nav class="project-rail" aria-label="Select a project" data-project-rail>
             <button type="button" data-project-target="vesper" data-audience="swe it" aria-pressed="true"><span>01</span><strong>Vesper</strong><small>Personal build</small></button>
-            <button type="button" data-project-target="go-back-n-over-udp" data-audience="swe it" aria-pressed="false"><span>02</span><strong>Go-Back-N over UDP</strong><small>Course project</small></button>
+            <button type="button" data-project-target="go-back-n-over-udp" data-audience="it" aria-pressed="false"><span>02</span><strong>Go-Back-N over UDP</strong><small>Verified runnable</small></button>
             <button type="button" data-project-target="operating-systems-utilities-and-simulators" data-audience="swe it" aria-pressed="false"><span>03</span><strong>OS Utilities &amp; Simulators</strong><small>Course project</small></button>
-            <button type="button" data-project-target="hierarchical-3d-robot-renderer" data-audience="swe" aria-pressed="false"><span>04</span><strong>3D Robot Renderer</strong><small>Course project</small></button>
+            <button type="button" data-project-target="stockmate-inventory-tracker" data-audience="swe" aria-pressed="false"><span>04</span><strong>StockMate</strong><small>My category-management scope</small></button>
             <button type="button" data-project-target="questmap-pro" data-audience="swe" aria-pressed="false"><span>05</span><strong>QuestMap Pro</strong><small>In development</small></button>
             <button type="button" data-project-target="no-proximity" data-audience="swe" aria-pressed="false"><span>06</span><strong>No Proximity</strong><small>Concept</small></button>
             <button type="button" data-project-target="network-security-lab-portfolio" data-audience="it" aria-pressed="false"><span>07</span><strong>Network Security Labs</strong><small>Coursework</small></button>
@@ -141,12 +141,28 @@
               <ul class="tag-list" aria-label="Technologies"><li>OpenClaw</li><li>LLM workflows</li><li>Automation</li></ul>
               <div class="project-links"><a href="https://github.com/MasterZephyr/vesper-ai-operations" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a></div>
             </article>
-            <article class="project-detail" data-project="go-back-n-over-udp" data-audience="swe it" id="go-back-n-over-udp">
-              <div class="project-detail-top"><span class="project-number">02 / COMP 4300 Computer Networks</span><span class="status">Course project</span></div>
+            <article class="project-detail" data-project="go-back-n-over-udp" data-audience="it" id="go-back-n-over-udp">
+              <div class="project-detail-top"><span class="project-number">02 / COMP 4300 Computer Networks</span><span class="status status-live">Verified runnable</span></div>
               <h3>Go-Back-N over UDP</h3>
               <p>Implemented the Go-Back-N reliable data transfer protocol over UDP in C++ with ns-3; the implementation passed nine packet-loss validation scenarios using PCAP/CSV validation.</p>
-              <ul class="tag-list" aria-label="Technologies"><li>C++</li><li>ns-3</li><li>UDP</li><li>Networking</li></ul>
-              <div class="project-links"><a href="https://github.com/MasterZephyr/go-back-n-over-udp" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a></div>
+              <ul class="tag-list" aria-label="Technologies"><li>C++</li><li>ns-3</li><li>UDP</li><li>tshark</li></ul>
+              <div class="project-proof" aria-label="Verification evidence">
+                <div><strong>9</strong><span>Transfer scenarios</span></div>
+                <div><strong>PCAP</strong><span>Packet verified</span></div>
+                <div><strong>Fresh clone</strong><span>Review path passed</span></div>
+              </div>
+              <details class="reviewer-path">
+                <summary>How authorized reviewers run it</summary>
+                <ol>
+                  <li>Open the private reviewer repository or Codespace.</li>
+                  <li>Run <code>make demo</code> for a lossy protocol trace.</li>
+                  <li>Run <code>make validate</code> for event and PCAP verification.</li>
+                </ol>
+              </details>
+              <div class="project-links">
+                <a href="https://github.com/MasterZephyr/go-back-n-over-udp" target="_blank" rel="noreferrer">View case study <span aria-hidden="true">↗</span></a>
+                <a href="mailto:ddurodola9@gmail.com?subject=Go-Back-N%20Reviewer%20Access">Request source access <span aria-hidden="true">→</span></a>
+              </div>
             </article>
             <article class="project-detail" data-project="operating-systems-utilities-and-simulators" data-audience="swe it" id="operating-systems-utilities-and-simulators">
               <div class="project-detail-top"><span class="project-number">03 / COMP 3430 Operating Systems</span><span class="status">Course project</span></div>
@@ -155,12 +171,24 @@
               <ul class="tag-list" aria-label="Technologies"><li>C</li><li>Linux</li><li>POSIX</li></ul>
               <div class="project-links"><a href="https://github.com/MasterZephyr/operating-systems-utilities" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a></div>
             </article>
-            <article class="project-detail" data-project="hierarchical-3d-robot-renderer" data-audience="swe" id="hierarchical-3d-robot-renderer">
-              <div class="project-detail-top"><span class="project-number">04 / COMP 3490 Computer Graphics</span><span class="status">Course project</span></div>
-              <h3>Hierarchical 3D Robot Renderer</h3>
-              <p>Implemented camera and projection mathematics, hierarchical joint transformations, BSP-based painter ordering, angle-axis rotations, and backface culling in Python/OpenGL within an instructor-provided framework; verified running locally.</p>
-              <ul class="tag-list" aria-label="Technologies"><li>Python</li><li>OpenGL</li><li>NumPy</li></ul>
-              <div class="project-links"><a href="https://github.com/MasterZephyr/hierarchical-3d-robot-renderer" target="_blank" rel="noreferrer">Repository <span aria-hidden="true">↗</span></a></div>
+            <article class="project-detail" data-project="stockmate-inventory-tracker" data-audience="swe" id="stockmate-inventory-tracker">
+              <div class="project-detail-top"><span class="project-number">04 / COMP 3350 Software Engineering</span><span class="status">Team coursework · my scope</span></div>
+              <h3>StockMate Inventory Tracker</h3>
+              <p>Implemented the category-management stories in a team Android inventory app: viewing, renaming, and guarded deletion across Java/XML presentation, business, and SQLite persistence layers.</p>
+              <ul class="tag-list" aria-label="Technologies"><li>Java</li><li>Android</li><li>SQLite</li><li>MVC</li><li>JUnit</li></ul>
+              <div class="project-proof" aria-label="Contribution evidence">
+                <div><strong>3 stories</strong><span>View · Edit · Delete</span></div>
+                <div><strong>SQLite</strong><span>Relationship-safe updates</span></div>
+                <div><strong>219 + 20</strong><span>Regression tests passed</span></div>
+              </div>
+              <details class="reviewer-path">
+                <summary>What I implemented</summary>
+                <ol>
+                  <li>Category selection, editing, validation, confirmation, error states, and immediate list refresh.</li>
+                  <li>Transactional renames that preserved inventory-item assignments, including capitalization-only changes.</li>
+                  <li>Deletion rules that rejected categories still assigned to items, with JVM and Android SQLite integration coverage.</li>
+                </ol>
+              </details>
             </article>
             <article class="project-detail" data-project="questmap-pro" data-audience="swe" id="questmap-pro">
               <div class="project-detail-top"><span class="project-number">05 / Product build</span><span class="status status-progress">In development</span></div>
@@ -197,10 +225,10 @@
           <article class="skill-panel" data-skill-audience="swe">
             <div class="panel-label"><span>01</span><span>Software Engineering</span></div>
             <dl>
-              <div><dt>Languages</dt><dd>Java, Python, C, C++, JavaScript, SQL, R</dd></div>
-              <div><dt>Application development</dt><dd>Android (Java/XML), HTML/CSS, responsive browser interfaces</dd></div>
-              <div><dt>Systems &amp; graphics</dt><dd>Linux/POSIX, ns-3 network simulation, OpenGL graphics</dd></div>
-              <div><dt>Engineering workflow</dt><dd>Git/GitHub, automated testing, browser QA, technical documentation</dd></div>
+              <div><dt>Languages</dt><dd>Java, TypeScript/JavaScript, Python, C, C++, SQL, R</dd></div>
+              <div><dt>Application development</dt><dd>Android (Java/XML), React/Vite, HTML/CSS, responsive interfaces</dd></div>
+              <div><dt>Data &amp; testing</dt><dd>SQLite, Gradle, JUnit, Android instrumentation, browser QA</dd></div>
+              <div><dt>Engineering workflow</dt><dd>Git/GitHub, Linux/POSIX, code review, automated testing, technical documentation</dd></div>
             </dl>
           </article>
           <article class="skill-panel" data-skill-audience="it">
