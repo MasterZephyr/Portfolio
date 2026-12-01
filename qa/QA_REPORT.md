@@ -1,11 +1,10 @@
 # Portfolio Publication — QA Report
 
-Date: 2026-11-28
+Date: 2026-12-01
 
 ## Verification result
 
-**PASS locally — the StockMate revision is verified; production remains on the
-previous deployed revision pending separate approval.**
+**PASS — the StockMate and Go-Back-N revisions are verified locally and in production.**
 
 - Repository: `https://github.com/MasterZephyr/Portfolio`
 - Production: `https://damilola-durodola.vercel.app`
@@ -88,14 +87,19 @@ previous deployed revision pending separate approval.**
 
 ## Publication status
 
-The previously verified portfolio shell remains public at
-`https://damilola-durodola.vercel.app`. This StockMate revision and its updated
-Software Engineering résumé are local only. Public deployment, production
-anchor verification, commit, and push require separate approval.
+The verified revision was committed and pushed as `16ab60f`, then deployed to
+the existing production project as Vercel deployment
+`dpl_8VEvkzY2fZhA7G5mYQWJjkWLtB7g`.
+
+- Production: `https://damilola-durodola.vercel.app`
+- StockMate: `https://damilola-durodola.vercel.app/#stockmate-inventory-tracker`
+- Production browser QA passed at desktop, tablet, and mobile sizes.
+- The live Software Engineering and IT résumé files match the committed PDFs byte-for-byte.
+- No private StockMate source or unrelated Vesper workspace file was published.
 
 ## Go-Back-N reviewer-package enhancement — 2026-11-24
 
-**Verification result:** PASS locally; production publication pending approval.
+**Verification result:** PASS locally and in production.
 
 - Reframed the public GitHub action as **View case study** so the evidence-only
   repository is not misrepresented as the complete coursework source.
