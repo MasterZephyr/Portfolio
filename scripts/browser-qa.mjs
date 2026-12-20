@@ -184,13 +184,37 @@ try {
       assert(layout.visibleNavTargets.every((height) => height >= 44), "mobile: bottom navigation target below 44px");
     }
 
-    for (const path of [
-      "/assets/resumes/Damilola-Durodola-Software-Engineering-Resume.pdf",
-      "/assets/resumes/Damilola-Durodola-IT-Resume.pdf",
-    ]) {
+    const resumes = [
+      { label: /^Software Engineering résumé/, filename: "Damilola-Durodola-Software-Engineering-Resume.pdf" },
+      { label: /^IT\b/, filename: "Damilola-Durodola-IT-Resume.pdf" },
+    ];
+    for (const { filename } of resumes) {
+      const path = `/assets/resumes/${filename}`;
       const assetResponse = await context.request.get(`${baseUrl}${path}`);
       assert(assetResponse.ok(), `${viewport.name}: résumé endpoint failed: ${path}`);
       assert(assetResponse.headers()["content-type"] === "application/pdf", `${viewport.name}: résumé content type is not PDF: ${path}`);
+    }
+
+    for (const view of ["overview", "contact"]) {
+      await page.locator(`${navSelector} [data-view-target="${view}"]`).click();
+      for (const { label, filename } of resumes) {
+        const link = page.locator(`[data-view="${view}"]`).getByRole("link", { name: label });
+        const description = `${viewport.name} ${view}: ${filename}`;
+        const linkCount = await link.count();
+        assert(linkCount === 1, `${description} should have one download button`);
+        if (linkCount !== 1) continue;
+
+        const href = `./assets/resumes/${filename}`;
+        const hasExpectedPath = await link.getAttribute("href") === href;
+        const hasDownloadAttribute = await link.getAttribute("download") !== null;
+        assert(hasExpectedPath, `${description} has the wrong download path`);
+        assert(hasDownloadAttribute, `${description} is missing the download attribute`);
+        if (!hasExpectedPath || !hasDownloadAttribute) continue;
+
+        const [download] = await Promise.all([page.waitForEvent("download", { timeout: 10_000 }), link.click()]);
+        assert(download.suggestedFilename() === filename, `${description} downloaded the wrong filename`);
+        assert(await download.failure() === null, `${description} failed to download`);
+      }
     }
 
     assert(consoleErrors.length === 0, `${viewport.name}: console errors: ${consoleErrors.join(" | ")}`);
@@ -220,4 +244,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("Browser QA passed: compact view shell, StockMate contribution details, verified project links, project explorer, 7/5/4 filters, full-width filtered skill panels, deep links, résumé endpoints, mobile bottom navigation, touch targets, and no runtime errors.");
+console.log("Browser QA passed: compact view shell, StockMate contribution details, verified project links, project explorer, 7/5/4 filters, full-width filtered skill panels, deep links, all four résumé download buttons, mobile bottom navigation, touch targets, and no runtime errors.");

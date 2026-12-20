@@ -83,7 +83,8 @@ for (const resume of [
   const signature = await readFile(path).then((buffer) => buffer.subarray(0, 4).toString("ascii"));
   assert(metadata.size > 10_000, `Resume appears too small: ${resume}`);
   assert(signature === "%PDF", `Resume is not a PDF: ${resume}`);
-  assert(html.includes(`href="./${resume}"`), `Resume download link missing: ${resume}`);
+  const downloadLinks = html.split(`href="./${resume}" download`).length - 1;
+  assert(downloadLinks === 2, `Expected two download links for ${resume}, found ${downloadLinks}`);
 }
 
 if (failures.length > 0) {
@@ -92,4 +93,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("Portfolio checks passed: 7 projects, StockMate contribution evidence, verified project actions, 3 filters, 2 valid résumé downloads, accessibility guards, and content exclusions.");
+console.log("Portfolio checks passed: 7 projects, StockMate contribution evidence, verified project actions, 3 filters, 4 résumé download links, accessibility guards, and content exclusions.");
